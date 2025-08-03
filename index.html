@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo">📊</div>
+        <div class="name">AdminPanel</div>
+      </div>
+      <nav class="nav" role="navigation">
+        <button class="nav-item active" data-section="overview">Overview</button>
+        <button class="nav-item" data-section="users">Users</button>
+        <button class="nav-item" data-section="analytics">Analytics</button>
+        <button class="nav-item" data-section="products">Products</button>
+        <button class="nav-item" data-section="activity">Recent Activity</button>
+        <button class="nav-item" data-section="settings">Settings</button>
+      </nav>
+      <div class="theme-switcher-wrapper">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+          <span class="icon">🌙</span>
+          <span class="label">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="search-wrapper">
+          <div class="search">
+            <input type="text" id="searchInput" placeholder="Search..." aria-label="Search input" autocomplete="off">
+            <div class="suggestions" id="suggestions" aria-label="Search suggestions"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="notification-container">
+            <div class="notification" id="notifBtn" aria-label="Notifications" tabindex="0">
+              🔔<span class="badge" id="notifBadge">3</span>
+            </div>
+            <div class="dropdown notifications-dropdown" id="notifDropdown" aria-label="Notification menu">
+              <div class="dropdown-header">Notifications</div>
+              <div class="dropdown-item">New user signed up: Priya</div>
+              <div class="dropdown-item">Server CPU usage high</div>
+              <div class="dropdown-item">Product "Sneakers" out of stock</div>
+              <div class="dropdown-footer"><button id="viewAllNotifs">View All</button></div>
+            </div>
+          </div>
+
+          <div class="profile-container">
+            <div class="profile" id="profileBtn" aria-label="User profile" tabindex="0">
+              <div class="avatar" aria-hidden="true">T</div>
+              <div class="username">Tina</div>
+              <div class="chevron">▾</div>
+            </div>
+            <div class="dropdown profile-dropdown" id="profileDropdown" aria-label="Profile menu">
+              <div class="dropdown-item">My Profile</div>
+              <div class="dropdown-item">Account Settings</div>
+              <div class="dropdown-item">Logout</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Toast area -->
+      <div id="toast" class="toast" aria-live="polite" role="status"></div>
+
+      <!-- Content grid -->
+      <section class="content" id="contentSection">
+        <div class="page-header">
+          <h2 id="pageTitle">Overview</h2>
+          <p id="pageSub">Welcome back, here's what's happening with your system.</p>
+        </div>
+
+        <div class="cards" id="topCards">
+          <div class="card">
+            <div class="card-title">Total Users</div>
+            <div class="card-value">12,450</div>
+            <div class="card-sub">+8.4% since last week</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Revenue</div>
+            <div class="card-value">$84,230</div>
+            <div class="card-sub">+12.1% since last month</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Active Sessions</div>
+            <div class="card-value">3,210</div>
+            <div class="card-sub">Stable</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Errors</div>
+            <div class="card-value">27</div>
+            <div class="card-sub">-2 from yesterday</div>
+          </div>
+        </div>
+
+        <div class="grid-lower" id="lowerGrid">
+          <!-- Overview panels -->
+          <div class="panel panel-large" data-section-content="overview">
+            <div class="panel-header">
+              <div class="title">Sales Overview</div>
+              <div class="meta">Last 30 days</div>
+            </div>
+            <div class="panel-body">
+              <canvas id="salesChart" aria-label="Sales overview chart" width="400" height="160"></canvas>
+            </div>
+          </div>
+
+          <div class="panel panel-small" data-section-content="overview">
+            <div class="panel-header">
+              <div class="title">Recent Signups</div>
+            </div>
+            <div class="panel-body">
+              <ul class="list">
+                <li>Ravi Kumar <span class="badge-new">New</span></li>
+                <li>Jasleen Kaur</li>
+                <li>Arjun Singh <span class="badge-new">New</span></li>
+                <li>Neha Sharma</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel panel-small" data-section-content="overview">
+            <div class="panel-header">
+              <div class="title">Top Products</div>
+            </div>
+            <div class="panel-body">
+              <table class="table">
+                <thead>
+                  <tr><th>Product</th><th>Sales</th><th>Stock</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Leather Jacket</td><td>1,230</td><td>45</td></tr>
+                  <tr><td>Running Shoes</td><td>980</td><td>120</td></tr>
+                  <tr><td>Wrist Watch</td><td>760</td><td>8</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="panel panel-large" data-section-content="activity" style="display:none;">
+            <div class="panel-header">
+              <div class="title">Recent Activity</div>
+              <div class="meta">User and system events</div>
+            </div>
+            <div class="panel-body">
+              <ul class="list">
+                <li>Admin logged in <span class="time">2m ago</span></li>
+                <li>Order #4587 placed <span class="time">15m ago</span></li>
+                <li>User "Neha Sharma" updated profile <span class="time">1h ago</span></li>
+                <li>Failed login attempt from unknown IP <span class="time">3h ago</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Users summary -->
+          <div class="panel panel-small" data-section-content="users" style="display:none;">
+            <div class="panel-header">
+              <div class="title">User Summary</div>
+            </div>
+            <div class="panel-body">
+              <p>Showing quick stats about users. (This is placeholder content.)</p>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="panel panel-small" data-section-content="settings" style="display:none;">
+            <div class="panel-header">
+              <div class="title">Settings</div>
+            </div>
+            <div class="panel-body">
+              <p>Manage preferences, security, and integrations from here.</p>
+            </div>
+          </div>
+
+          <!-- Products panel -->
+          <div class="panel panel-large" data-section-content="products" style="display:none;">
+            <div class="panel-header">
+              <div class="title">Product Catalog</div>
+              <div class="meta">Manage your inventory</div>
+            </div>
+            <div class="panel-body">
+              <div class="products-grid" id="productsGrid">
+                <!-- product cards injected by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        <div>© 2025 AdminPanel. All rights reserved.</div>
+        <div class="version">v1.2.4</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
